@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Price List Diff · Supplier changes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <span><b>↗</b>Price List Diff</span
+      ><small>Offline · Files stay on this device</small>
+    </header>
+    <h1>What changed in your price list?</h1>
+    <p>Compare two supplier exports by SKU before updating your store.</p>
+    <div class="bar">
+      <span id="mode"></span><button id="reset">Load sample</button>
+    </div>
+    <div class="grid">
+      <label
+        ><strong>01　Previous list</strong
+        ><input id="old" type="file" accept=".csv,text/csv"
+      /></label>
+      <label
+        ><strong>02　New list</strong
+        ><input id="next" type="file" accept=".csv,text/csv"
+      /></label>
+    </div>
+    <small
+      >UTF-8 CSV · Columns <b>sku</b> and <b>price</b> · Comma or semicolon ·
+      One currency, no thousands separators · Up to 5,000 rows and 2 MiB per
+      file</small
+    >
+    <div role="alert" id="alert"></div>
+    <main>
+      <div id="stats"></div>
+      <div class="bar">
+        <h2>Comparison</h2>
+        <nav id="controls" aria-label="Results">
+          <input
+            type="search"
+            aria-label="Search SKU"
+            id="search"
+            placeholder="Find SKU"
+          />
+          <select aria-label="Filter rows" id="filter">
+            <option value="All">All results</option>
+            <option>Increase</option>
+            <option>Decrease</option>
+            <option>Added</option>
+            <option>Missing</option>
+            <option>Review</option>
+            <option>Unchanged</option>
+          </select>
+          <button id="download">↓ CSV</button><button id="json">↓ JSON</button>
+        </nav>
+      </div>
+      <section tabindex="0" aria-label="Compare prices">
+        <table aria-label="Prices by SKU">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Previous</th>
+              <th>New</th>
+              <th>Change</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <div class="bar">
+        <small role="status" id="count"></small>
+        <div id="pager">
+          <button id="back">Previous</button><button id="more">Next</button>
+        </div>
+      </div>
+    </main>
+    <p style="margin-top: 16px; font-size: 13px">
+      Matching is case-sensitive and trims outer spaces. Duplicate SKUs and
+      invalid prices are held for review. A missing SKU is a flag to
+      investigate, never a deletion instruction. Import the SKU column as text
+      to preserve leading zeros.
+    </p>
+    <script src="diff.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

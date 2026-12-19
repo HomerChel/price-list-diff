@@ -1,0 +1,13 @@
+{
+  "name": "price-list-diff",
+  "version": "1.0.0",
+  "description": "Compare two supplier CSV files by SKU in a browser, offline.",
+  "private": true,
+  "scripts": {
+    "test": "node --test diff.test.cjs",
+    "test:browser": "node browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}
